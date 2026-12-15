@@ -4,256 +4,276 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NOMOS — тренинги и консультации по налогам, труду и заработной плате</title>
-<meta name="description" content="Тренинги и консультации по налогообложению, трудовому праву и исчислению заработной платы для бухгалтеров, HR и руководителей.">
+<meta name="description" content="Тренинги и консультации по налогообложению, трудовым отношениям и исчислению заработной платы.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,500&display=swap&subset=cyrillic" rel="stylesheet">
 <style>
 :root{
-  --bg:#0c0d10; --bg2:#111317; --line:rgba(255,255,255,.09);
-  --text:#ecebe6; --muted:#9a9a97; --gold:#c9a96a; --gold2:#e2c993;
-  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+  --paper:#ece6d8; --paper2:#e4ddcc; --ink:#1e1c19; --faded:#6f6a5f; --line:rgba(30,28,25,.16);
+  --stamp:#9a3b2c; --shadow:0 1px 0 rgba(0,0,0,.04),0 18px 40px -18px rgba(60,45,20,.35);
+  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace; --serif:'Source Serif 4',Georgia,serif;
+}
+html[data-theme="night"]{
+  --paper:#17150f; --paper2:#1d1a13; --ink:#e9dfc6; --faded:#948b73; --line:rgba(233,223,198,.15);
+  --stamp:#d08a52; --shadow:0 18px 40px -18px rgba(0,0,0,.7);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font-family:var(--serif);font-size:18px;line-height:1.7;font-weight:400;-webkit-font-smoothing:antialiased;transition:background .6s,color .6s}
+/* бумажная фактура */
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:1;opacity:.5;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 .35  0 0 0 0 .30  0 0 0 0 .22  0 0 0 .22 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+html[data-theme="night"] body::before{mix-blend-mode:screen;opacity:.25}
 a{color:inherit;text-decoration:none}
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:400}
-h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.01em}
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px;position:relative;z-index:2}
+.mono{font-family:var(--mono)}
+.label{font-family:var(--mono);font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--faded)}
+h1,h2,h3{font-family:var(--mono);font-weight:500;letter-spacing:-.02em;line-height:1.15}
+.ink{filter:url(#ink)}
 
-/* nav */
-header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.4s;border-bottom:1px solid transparent}
-header.scrolled{background:rgba(12,13,16,.85);backdrop-filter:blur(14px);border-color:var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
-.logo{font-family:var(--serif);font-size:26px;letter-spacing:.32em;font-weight:500}
-.logo span{color:var(--gold)}
-.menu{display:flex;gap:36px;font-size:13px;letter-spacing:.06em;color:var(--muted)}
-.menu a{transition:.25s}.menu a:hover{color:var(--text)}
-.btn{display:inline-block;padding:15px 34px;border:1px solid var(--gold);color:var(--gold2);font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:.35s;background:transparent;cursor:pointer;font-family:var(--sans)}
-.btn:hover{background:var(--gold);color:#0c0d10}
-.btn.solid{background:var(--gold);color:#0c0d10}.btn.solid:hover{background:var(--gold2)}
-.nav .btn{padding:11px 22px}
+/* шапка */
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--paper) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+.logo{font-family:var(--mono);font-weight:600;font-size:18px;letter-spacing:.28em}
+.menu{display:flex;gap:30px;font-family:var(--mono);font-size:13px}
+.menu a{padding-bottom:2px;border-bottom:1px solid transparent;transition:.2s}
+.menu a:hover{border-color:var(--ink)}
+.tools{display:flex;align-items:center;gap:16px}
+.lamp{background:none;border:1px solid var(--line);color:var(--ink);font-family:var(--mono);font-size:12px;padding:7px 12px;cursor:pointer;border-radius:999px;transition:.25s}
+.lamp:hover{border-color:var(--ink)}
+
+/* кнопки */
+.btn{display:inline-block;font-family:var(--mono);font-size:13px;letter-spacing:.08em;padding:15px 28px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:.25s;border-radius:2px}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn.fill{background:var(--ink);color:var(--paper)}
+.btn.fill:hover{background:transparent;color:var(--ink)}
 
 /* hero */
-.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:140px 0 100px}
-.hero::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-200px;background:radial-gradient(circle,rgba(201,169,106,.13),transparent 62%);pointer-events:none}
-.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 120px;opacity:.35;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 70%)}
-.hero .wrap{position:relative;z-index:2}
-.hero h1{font-size:clamp(46px,7.4vw,108px);margin:26px 0 34px;max-width:15ch}
-.hero h1 em{font-style:italic;color:var(--gold2);font-weight:400}
-.hero p.lead{max-width:540px;color:var(--muted);font-size:17px;margin-bottom:46px}
-.hero .cta{display:flex;gap:18px;flex-wrap:wrap}
-.hero .meta{position:absolute;right:28px;bottom:48px;z-index:2;font-size:11px;letter-spacing:.25em;color:var(--muted);writing-mode:vertical-rl;text-transform:uppercase}
+.hero{padding:100px 0 110px}
+.hero .label{margin-bottom:34px;display:block}
+.type{font-family:var(--mono);font-weight:500;font-size:clamp(40px,7vw,96px);line-height:1.05;letter-spacing:-.04em;min-height:3.3em}
+.type .l{display:block}
+.caret{display:inline-block;width:.55em;height:.9em;background:var(--ink);margin-left:6px;vertical-align:-.08em;border-radius:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.hero p.lead{max-width:560px;margin:34px 0 44px;font-size:20px;color:var(--faded);font-weight:300}
+.hero .cta{display:flex;gap:16px;flex-wrap:wrap}
 
-/* sections */
-section{padding:130px 0;position:relative}
-.head{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:end;margin-bottom:80px}
-.head h2{font-size:clamp(36px,4.6vw,64px);margin-top:18px}
-.head p{color:var(--muted);max-width:480px;justify-self:end}
+/* секции */
+section{padding:100px 0;border-top:1px solid var(--line)}
+.head{display:grid;grid-template-columns:200px 1fr;gap:40px;margin-bottom:56px}
+.head h2{font-size:clamp(28px,3.6vw,46px);max-width:20ch}
+.head p{margin-top:18px;color:var(--faded);max-width:520px;font-weight:300}
 
-/* directions */
-.grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
-.card{padding:46px 38px 50px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:.45s;position:relative;background:transparent}
-.card:hover{background:var(--bg2)}
-.card .n{font-family:var(--serif);color:var(--gold);font-size:15px;letter-spacing:.2em}
-.card h3{font-size:30px;margin:44px 0 16px}
-.card p{color:var(--muted);font-size:14.5px}
-.card::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:.5s}
-.card:hover::after{width:100%}
+/* направления — как машинописный оглавление */
+.toc{display:grid;gap:0}
+.row{display:grid;grid-template-columns:200px 1fr;gap:40px;padding:26px 0;border-top:1px dashed var(--line);transition:.3s}
+.row:last-child{border-bottom:1px dashed var(--line)}
+.row .no{font-family:var(--mono);font-size:13px;color:var(--faded);padding-top:7px}
+.row h3{font-size:26px;display:flex;align-items:baseline;gap:14px}
+.row h3::after{content:"";flex:1;border-bottom:2px dotted var(--line);transform:translateY(-5px)}
+.row p{color:var(--faded);margin-top:8px;max-width:620px;font-size:16.5px;font-weight:300}
+.row:hover{padding-left:12px}
+.row:hover h3{color:var(--stamp)}
 
-/* stats */
-.stats{background:var(--bg2);border-block:1px solid var(--line);padding:90px 0}
-.stats .row{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:left}
-.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(46px,5vw,72px);color:var(--gold2);line-height:1}
-.stat span{display:block;margin-top:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+/* форматы — листы бумаги */
+.sheets{display:grid;grid-template-columns:repeat(3,1fr);gap:30px}
+.sheet{background:var(--paper2);padding:38px 32px 34px;box-shadow:var(--shadow);transition:.4s;position:relative}
+.sheet:nth-child(1){transform:rotate(-.8deg)}
+.sheet:nth-child(2){transform:rotate(.5deg) translateY(10px)}
+.sheet:nth-child(3){transform:rotate(-.4deg)}
+.sheet:hover{transform:rotate(0) translateY(-6px)}
+.sheet h3{font-size:22px;margin-bottom:14px}
+.sheet p{font-size:15.5px;color:var(--faded);margin-bottom:22px;font-weight:300}
+.sheet ul{list-style:none;font-family:var(--mono);font-size:13px}
+.sheet li{padding:9px 0;border-top:1px dashed var(--line)}
+.sheet li::before{content:"› ";color:var(--stamp)}
 
-/* formats */
-.formats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
-.fmt{padding:48px 40px;border:1px solid var(--line);transition:.4s}
-.fmt:hover{border-color:rgba(201,169,106,.5);transform:translateY(-6px)}
-.fmt h3{font-size:34px;margin-bottom:18px}
-.fmt p{color:var(--muted);font-size:14.5px;margin-bottom:26px}
-.fmt ul{list-style:none;font-size:13.5px;color:var(--text)}
-.fmt li{padding:11px 0;border-top:1px solid var(--line)}
-.fmt li::before{content:"—";color:var(--gold);margin-right:12px}
+/* подход */
+.steps{counter-reset:s;display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.step{counter-increment:s}
+.step::before{content:"0" counter(s);font-family:var(--mono);font-size:44px;color:var(--stamp);display:block;margin-bottom:16px;letter-spacing:-.05em}
+.step h3{font-size:20px;margin-bottom:10px}
+.step p{font-size:15.5px;color:var(--faded);font-weight:300}
 
-/* approach */
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.step{padding:0 34px 0 0;border-top:1px solid var(--gold);padding-top:30px}
-.step .n{font-family:var(--serif);font-size:54px;color:var(--gold);opacity:.55;line-height:1}
-.step h3{font-size:26px;margin:22px 0 12px}
-.step p{color:var(--muted);font-size:14.5px}
+/* штамп-цитата */
+.note{padding:90px 0}
+.stamp{display:inline-block;font-family:var(--mono);font-weight:600;font-size:clamp(20px,3vw,34px);letter-spacing:.06em;color:var(--stamp);border:3px solid var(--stamp);padding:14px 26px;transform:rotate(-2.5deg);opacity:.85;border-radius:4px;text-transform:uppercase;mix-blend-mode:multiply}
+html[data-theme="night"] .stamp{mix-blend-mode:normal}
 
-/* quote */
-.quote{text-align:center;padding:150px 0}
-.quote blockquote{font-family:var(--serif);font-size:clamp(30px,4vw,54px);font-style:italic;font-weight:400;max-width:20ch;margin:0 auto;line-height:1.25}
-.quote blockquote span{color:var(--gold2)}
-
-/* contact */
-.contact{background:var(--bg2);border-top:1px solid var(--line)}
-.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:90px}
-.contact h2{font-size:clamp(38px,5vw,70px);margin:18px 0 30px}
-.contact .info{color:var(--muted);margin-bottom:44px;max-width:420px}
-.contact dl div{padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:14.5px}
-.contact dt{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:11px;padding-top:3px}
-form{display:grid;gap:26px}
-.f label{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
-.f input,.f select,.f textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.2);color:var(--text);padding:10px 0;font:inherit;font-size:16px;outline:none;transition:.3s;border-radius:0}
-.f select option{background:#111317}
-.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold)}
+/* контакты */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:80px}
+.contact h2{font-size:clamp(30px,4vw,52px);margin:18px 0 22px}
+.contact .info{color:var(--faded);max-width:420px;margin-bottom:36px;font-weight:300}
+dl div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px dashed var(--line);font-size:16px}
+dt{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faded);padding-top:4px}
+form{display:grid;gap:24px}
+.f label{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faded);margin-bottom:6px}
+.f input,.f select,.f textarea{width:100%;background:transparent;border:0;border-bottom:1.5px solid var(--ink);color:var(--ink);padding:9px 0;font-family:var(--mono);font-size:15px;outline:none;border-radius:0;transition:.2s}
+.f select option{background:var(--paper);color:var(--ink)}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--stamp)}
 .f textarea{resize:vertical;min-height:90px}
-footer{padding:38px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);letter-spacing:.06em}
-footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer{border-top:1px solid var(--line);padding:30px 0;font-family:var(--mono);font-size:12px;color:var(--faded)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
-/* reveal */
-.rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+/* появление */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
 .rv.in{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.sheet.rv.in:nth-child(1){transform:rotate(-.8deg)}.sheet.rv.in:nth-child(2){transform:rotate(.5deg) translateY(10px)}.sheet.rv.in:nth-child(3){transform:rotate(-.4deg)}
+.sheet.rv.in:hover{transform:rotate(0) translateY(-6px)}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.caret{animation:none}html{scroll-behavior:auto}}
 
-@media(max-width:960px){
+@media(max-width:900px){
   .menu{display:none}
-  .head,.cgrid{grid-template-columns:1fr;gap:30px}.head p{justify-self:start}
-  .grid,.formats{grid-template-columns:1fr}
-  .stats .row,.steps{grid-template-columns:1fr 1fr;gap:44px 24px}
-  .hero .meta{display:none}
-  section{padding:90px 0}.cgrid{gap:60px}
+  .head,.row,.cgrid{grid-template-columns:1fr;gap:10px}.head{margin-bottom:40px}.cgrid{gap:56px}
+  .row .no{padding-top:0}
+  .sheets{grid-template-columns:1fr}.steps{grid-template-columns:1fr 1fr}
+  section{padding:70px 0}.hero{padding:60px 0 80px}
 }
-@media(max-width:520px){.wrap{padding:0 20px}.logo{font-size:21px}.nav .btn{display:none}.stats .row,.steps{grid-template-columns:1fr}}
+@media(max-width:520px){.wrap{padding:0 20px}.steps{grid-template-columns:1fr}body{font-size:17px}.nav .tools .btn{display:none}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="4" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.6"/></filter>
+</svg>
 
-<header id="top">
+<header>
   <div class="wrap nav">
-    <a href="#" class="logo">NOM<span>O</span>S</a>
+    <a href="#" class="logo">NOMOS</a>
     <nav class="menu">
       <a href="#directions">Направления</a>
       <a href="#formats">Форматы</a>
       <a href="#approach">Подход</a>
       <a href="#contact">Контакты</a>
     </nav>
-    <a href="#contact" class="btn">Консультация</a>
+    <div class="tools">
+      <button class="lamp" id="lamp" aria-label="Переключить тему">☾ Ночь</button>
+      <a href="#contact" class="btn">Связаться</a>
+    </div>
   </div>
 </header>
 
 <main>
-<section class="hero">
+<section class="hero" style="border-top:0">
   <div class="wrap">
-    <div class="eyebrow">Тренинги · Консультации · Экспертиза</div>
-    <h1>Точность в&nbsp;налогах. <em>Уверенность</em> в&nbsp;решениях.</h1>
-    <p class="lead">Практические тренинги и экспертные консультации по налогообложению, трудовым отношениям и расчёту заработной платы — для бухгалтеров, HR-специалистов и руководителей.</p>
+    <span class="label">Тренинги и консультации</span>
+    <h1 class="type ink" id="type" aria-label="Налоги. Труд. Зарплата."></h1>
+    <p class="lead">Практическое обучение и консультации по налогообложению, трудовым отношениям и расчёту заработной платы. Без воды, на реальных документах и ситуациях.</p>
     <div class="cta">
-      <a href="#contact" class="btn solid">Получить консультацию</a>
+      <a href="#contact" class="btn fill">Получить консультацию</a>
       <a href="#directions" class="btn">Направления</a>
     </div>
   </div>
-  <div class="meta">Ашхабад · Туркменистан</div>
 </section>
 
 <section id="directions">
   <div class="wrap">
     <div class="head rv">
-      <div><div class="eyebrow">Направления</div><h2>Знания, которые работают в&nbsp;практике</h2></div>
-      <p>Каждое направление — это не лекция по нормам, а разбор реальных ситуаций, документов и расчётов, с которыми вы сталкиваетесь ежедневно.</p>
+      <span class="label">01 / Направления</span>
+      <div><h2 class="ink">Чем мы занимаемся</h2><p>Каждая тема — это разбор конкретных ситуаций, документов и расчётов, с которыми вы работаете каждый день.</p></div>
     </div>
-    <div class="grid">
-      <article class="card rv"><div class="n">01</div><h3>Налогообложение</h3><p>Налоги предприятий и физических лиц, отчётность, сроки, оптимизация нагрузки в рамках закона и подготовка к проверкам.</p></article>
-      <article class="card rv"><div class="n">02</div><h3>Трудовые отношения</h3><p>Трудовые договоры, приказы, увольнения, отпуска, дисциплинарные меры и защита интересов работодателя.</p></article>
-      <article class="card rv"><div class="n">03</div><h3>Заработная плата</h3><p>Исчисление оплаты труда, надбавок, удержаний, отпускных и компенсаций. Расчёты без ошибок и&nbsp;спорных вопросов.</p></article>
-      <article class="card rv"><div class="n">04</div><h3>Бухгалтерский учёт</h3><p>Первичная документация, учёт материалов и товаров, закрытие периода, подготовка финансовой отчётности.</p></article>
-      <article class="card rv"><div class="n">05</div><h3>Кадровое делопроизводство</h3><p>Организация кадрового документооборота, личные дела, штатное расписание, внутренние регламенты.</p></article>
-      <article class="card rv"><div class="n">06</div><h3>Социальные отчисления</h3><p>Взносы и обязательные платежи, взаимодействие с контролирующими органами, внутренний контроль и аудит.</p></article>
+    <div class="toc">
+      <div class="row rv"><div class="no">01</div><div><h3>Налогообложение</h3><p>Налоги предприятий и физических лиц, отчётность, сроки, подготовка к проверкам.</p></div></div>
+      <div class="row rv"><div class="no">02</div><div><h3>Трудовые отношения</h3><p>Договоры, приказы, отпуска, увольнения, дисциплинарные меры, защита интересов работодателя.</p></div></div>
+      <div class="row rv"><div class="no">03</div><div><h3>Заработная плата</h3><p>Оплата труда, надбавки, удержания, отпускные и компенсации. Расчёты без ошибок.</p></div></div>
+      <div class="row rv"><div class="no">04</div><div><h3>Бухгалтерский учёт</h3><p>Первичная документация, учёт материалов и товаров, закрытие периода, отчётность.</p></div></div>
+      <div class="row rv"><div class="no">05</div><div><h3>Кадровое делопроизводство</h3><p>Кадровый документооборот, личные дела, штатное расписание, внутренние регламенты.</p></div></div>
+      <div class="row rv"><div class="no">06</div><div><h3>Обязательные платежи</h3><p>Взносы и отчисления, взаимодействие с контролирующими органами, внутренний контроль.</p></div></div>
     </div>
-  </div>
-</section>
-
-<section class="stats">
-  <div class="wrap row">
-    <div class="stat rv"><b data-n="15">0</b><span>Программ обучения</span></div>
-    <div class="stat rv"><b data-n="500" data-plus="1">0</b><span>Обученных специалистов</span></div>
-    <div class="stat rv"><b data-n="100" data-suffix="%">0</b><span>Практический формат</span></div>
-    <div class="stat rv"><b data-n="24" data-suffix="ч">0</b><span>Ответ на запрос</span></div>
   </div>
 </section>
 
 <section id="formats">
   <div class="wrap">
     <div class="head rv">
-      <div><div class="eyebrow">Форматы работы</div><h2>Выберите удобный формат</h2></div>
-      <p>Программа подстраивается под задачу, уровень команды и график работы — а не наоборот.</p>
+      <span class="label">02 / Форматы</span>
+      <div><h2 class="ink">Как проходит работа</h2><p>Программа подстраивается под задачу и уровень команды, а не наоборот.</p></div>
     </div>
-    <div class="formats">
-      <div class="fmt rv"><h3>Тренинги</h3><p>Групповое обучение с разбором кейсов и практическими заданиями.</p><ul><li>Очно и онлайн</li><li>Раздаточные материалы и шаблоны</li><li>Сертификат об участии</li></ul></div>
-      <div class="fmt rv"><h3>Корпоративные программы</h3><p>Обучение сотрудников вашей компании под внутренние процессы.</p><ul><li>Индивидуальная программа</li><li>Выезд к вам в офис</li><li>Оценка знаний до и после</li></ul></div>
-      <div class="fmt rv"><h3>Консультации</h3><p>Точечные ответы на вопросы и сопровождение сложных ситуаций.</p><ul><li>Разовые и регулярные</li><li>Проверка документов и расчётов</li><li>Письменное заключение</li></ul></div>
+    <div class="sheets">
+      <div class="sheet rv"><h3>Тренинги</h3><p>Групповое обучение с разбором кейсов и практическими заданиями.</p><ul><li>Очно и онлайн</li><li>Материалы и шаблоны</li><li>Сертификат участника</li></ul></div>
+      <div class="sheet rv"><h3>Для компаний</h3><p>Обучение ваших сотрудников под внутренние процессы.</p><ul><li>Индивидуальная программа</li><li>Выезд в ваш офис</li><li>Проверка знаний</li></ul></div>
+      <div class="sheet rv"><h3>Консультации</h3><p>Точечные ответы на вопросы и помощь в сложных ситуациях.</p><ul><li>Разовые и регулярные</li><li>Проверка документов</li><li>Письменное заключение</li></ul></div>
     </div>
   </div>
 </section>
 
-<section id="approach" style="border-top:1px solid var(--line)">
+<section id="approach">
   <div class="wrap">
     <div class="head rv">
-      <div><div class="eyebrow">Подход</div><h2>Просто, прозрачно, по&nbsp;делу</h2></div>
-      <p>Чёткий процесс без лишних слов — от первого обращения до результата, который можно измерить.</p>
+      <span class="label">03 / Подход</span>
+      <div><h2 class="ink">Четыре шага</h2></div>
     </div>
     <div class="steps">
-      <div class="step rv"><div class="n">I</div><h3>Запрос</h3><p>Выясняем задачу, уровень специалистов и ожидаемый результат.</p></div>
-      <div class="step rv"><div class="n">II</div><h3>Программа</h3><p>Формируем план обучения или консультации под вашу ситуацию.</p></div>
-      <div class="step rv"><div class="n">III</div><h3>Практика</h3><p>Проводим занятия на реальных примерах и документах.</p></div>
-      <div class="step rv"><div class="n">IV</div><h3>Результат</h3><p>Закрепляем знания, отвечаем на вопросы и остаёмся на связи.</p></div>
+      <div class="step rv"><h3>Запрос</h3><p>Выясняем задачу, уровень специалистов и нужный результат.</p></div>
+      <div class="step rv"><h3>Программа</h3><p>Составляем план обучения или консультации.</p></div>
+      <div class="step rv"><h3>Практика</h3><p>Работаем на реальных примерах и документах.</p></div>
+      <div class="step rv"><h3>Результат</h3><p>Закрепляем знания и остаёмся на связи.</p></div>
     </div>
   </div>
 </section>
 
-<section class="quote">
-  <div class="wrap rv"><blockquote>Ошибка в расчёте обходится дороже, чем <span>грамотное обучение.</span></blockquote></div>
+<section class="note">
+  <div class="wrap rv" style="text-align:center"><span class="stamp">Точно. Понятно. По делу.</span></div>
 </section>
 
 <section class="contact" id="contact">
   <div class="wrap cgrid">
     <div class="rv">
-      <div class="eyebrow">Контакты</div>
-      <h2>Обсудим вашу задачу</h2>
-      <p class="info">Оставьте заявку — мы свяжемся с вами в течение рабочего дня и предложим подходящий формат.</p>
+      <span class="label">04 / Контакты</span>
+      <h2 class="ink">Расскажите о задаче</h2>
+      <p class="info">Оставьте заявку, и мы свяжемся с вами в течение рабочего дня.</p>
       <dl>
         <div><dt>Телефон</dt><dd>+993 __ ______</dd></div>
         <div><dt>Email</dt><dd>info@example.com</dd></div>
-        <div><dt>Адрес</dt><dd>Ашхабад, Туркменистан</dd></div>
-        <div><dt>Часы работы</dt><dd>Пн–Пт, 09:00–18:00</dd></div>
+        <div><dt>Адрес</dt><dd>Ашхабад</dd></div>
+        <div><dt>Часы</dt><dd>Пн–Пт, 09:00–18:00</dd></div>
       </dl>
     </div>
     <form class="rv" id="form">
       <div class="f"><label for="nm">Имя</label><input id="nm" required></div>
       <div class="f"><label for="ph">Телефон или email</label><input id="ph" required></div>
-      <div class="f"><label for="tp">Направление</label>
-        <select id="tp"><option>Налогообложение</option><option>Трудовые отношения</option><option>Заработная плата</option><option>Бухгалтерский учёт</option><option>Другое</option></select></div>
+      <div class="f"><label for="tp">Направление</label><select id="tp"><option>Налогообложение</option><option>Трудовые отношения</option><option>Заработная плата</option><option>Бухгалтерский учёт</option><option>Другое</option></select></div>
       <div class="f"><label for="ms">Сообщение</label><textarea id="ms"></textarea></div>
-      <div><button class="btn solid" type="submit">Отправить заявку</button></div>
+      <div><button class="btn fill" type="submit">Отправить</button></div>
     </form>
   </div>
 </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="y"></span> NOMOS. Все права защищены.</span><span>Тренинги и консультации</span></div></footer>
+<footer><div class="wrap"><span>© <span id="y"></span> NOMOS</span><span>Тренинги и консультации</span></div></footer>
 
 <script>
-const h=document.querySelector('header');
-const onS=()=>h.classList.toggle('scrolled',scrollY>30);onS();addEventListener('scroll',onS,{passive:true});
+/* печатная машинка */
+const lines=['Налоги.','Труд.','Зарплата.'],box=document.getElementById('type');
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const caret=document.createElement('span');caret.className='caret';
+if(reduce){box.innerHTML=lines.map(t=>'<span class="l">'+t+'</span>').join('');box.appendChild(caret)}
+else{
+  let li=0,ci=0,cur=null;
+  const step=()=>{
+    if(li>=lines.length)return;
+    if(!cur){cur=document.createElement('span');cur.className='l';box.appendChild(cur)}
+    cur.textContent=lines[li].slice(0,++ci);cur.appendChild(caret);
+    if(ci>=lines[li].length){li++;ci=0;cur=null;setTimeout(step,420)}
+    else setTimeout(step,70+Math.random()*80);
+  };
+  setTimeout(step,400);
+}
+
+/* ночная лампа */
+const root=document.documentElement,lamp=document.getElementById('lamp');
+const setT=t=>{root.dataset.theme=t;lamp.textContent=t==='night'?'☀ День':'☾ Ночь';try{localStorage.setItem('t',t)}catch(e){}};
+let saved=null;try{saved=localStorage.getItem('t')}catch(e){}
+setT(saved||'day');
+lamp.onclick=()=>setT(root.dataset.theme==='night'?'day':'night');
+
 document.getElementById('y').textContent=new Date().getFullYear();
 
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
-document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*80+'ms';io.observe(el)});
 
-const co=new IntersectionObserver(es=>es.forEach(e=>{
-  if(!e.isIntersecting)return;co.unobserve(e.target);
-  const el=e.target,n=+el.dataset.n,s=(el.dataset.suffix||'')+(el.dataset.plus?'+':'');let t0;
-  const f=t=>{t0=t0||t;const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+(p<1?'':s);if(p<1)requestAnimationFrame(f)};
-  requestAnimationFrame(f);
-}),{threshold:.6});
-document.querySelectorAll('[data-n]').forEach(el=>co.observe(el));
-
-/* Отправка: замените email ниже на реальный, либо подключите Formspree/Getform */
+/* форма: замените email на реальный или подключите Formspree */
 document.getElementById('form').addEventListener('submit',e=>{
   e.preventDefault();
   const b=`Имя: ${nm.value}%0AКонтакт: ${ph.value}%0AНаправление: ${tp.value}%0A%0A${encodeURIComponent(ms.value)}`;
