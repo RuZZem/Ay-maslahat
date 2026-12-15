@@ -1,0 +1,264 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>NOMOS — тренинги и консультации по налогам, труду и заработной плате</title>
+<meta name="description" content="Тренинги и консультации по налогообложению, трудовому праву и исчислению заработной платы для бухгалтеров, HR и руководителей.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0c0d10; --bg2:#111317; --line:rgba(255,255,255,.09);
+  --text:#ecebe6; --muted:#9a9a97; --gold:#c9a96a; --gold2:#e2c993;
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-weight:300;line-height:1.7;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);font-weight:400}
+h1,h2,h3{font-family:var(--serif);font-weight:500;line-height:1.1;letter-spacing:-.01em}
+
+/* nav */
+header{position:fixed;inset:0 0 auto 0;z-index:50;transition:.4s;border-bottom:1px solid transparent}
+header.scrolled{background:rgba(12,13,16,.85);backdrop-filter:blur(14px);border-color:var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{font-family:var(--serif);font-size:26px;letter-spacing:.32em;font-weight:500}
+.logo span{color:var(--gold)}
+.menu{display:flex;gap:36px;font-size:13px;letter-spacing:.06em;color:var(--muted)}
+.menu a{transition:.25s}.menu a:hover{color:var(--text)}
+.btn{display:inline-block;padding:15px 34px;border:1px solid var(--gold);color:var(--gold2);font-size:12px;letter-spacing:.2em;text-transform:uppercase;transition:.35s;background:transparent;cursor:pointer;font-family:var(--sans)}
+.btn:hover{background:var(--gold);color:#0c0d10}
+.btn.solid{background:var(--gold);color:#0c0d10}.btn.solid:hover{background:var(--gold2)}
+.nav .btn{padding:11px 22px}
+
+/* hero */
+.hero{min-height:100vh;display:flex;align-items:center;position:relative;overflow:hidden;padding:140px 0 100px}
+.hero::before{content:"";position:absolute;width:900px;height:900px;right:-300px;top:-200px;background:radial-gradient(circle,rgba(201,169,106,.13),transparent 62%);pointer-events:none}
+.hero::after{content:"";position:absolute;inset:0;background-image:linear-gradient(var(--line) 1px,transparent 1px);background-size:100% 120px;opacity:.35;pointer-events:none;mask-image:linear-gradient(90deg,transparent,#000 70%)}
+.hero .wrap{position:relative;z-index:2}
+.hero h1{font-size:clamp(46px,7.4vw,108px);margin:26px 0 34px;max-width:15ch}
+.hero h1 em{font-style:italic;color:var(--gold2);font-weight:400}
+.hero p.lead{max-width:540px;color:var(--muted);font-size:17px;margin-bottom:46px}
+.hero .cta{display:flex;gap:18px;flex-wrap:wrap}
+.hero .meta{position:absolute;right:28px;bottom:48px;z-index:2;font-size:11px;letter-spacing:.25em;color:var(--muted);writing-mode:vertical-rl;text-transform:uppercase}
+
+/* sections */
+section{padding:130px 0;position:relative}
+.head{display:grid;grid-template-columns:1fr 1.2fr;gap:60px;align-items:end;margin-bottom:80px}
+.head h2{font-size:clamp(36px,4.6vw,64px);margin-top:18px}
+.head p{color:var(--muted);max-width:480px;justify-self:end}
+
+/* directions */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}
+.card{padding:46px 38px 50px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);transition:.45s;position:relative;background:transparent}
+.card:hover{background:var(--bg2)}
+.card .n{font-family:var(--serif);color:var(--gold);font-size:15px;letter-spacing:.2em}
+.card h3{font-size:30px;margin:44px 0 16px}
+.card p{color:var(--muted);font-size:14.5px}
+.card::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:0;background:var(--gold);transition:.5s}
+.card:hover::after{width:100%}
+
+/* stats */
+.stats{background:var(--bg2);border-block:1px solid var(--line);padding:90px 0}
+.stats .row{display:grid;grid-template-columns:repeat(4,1fr);gap:30px;text-align:left}
+.stat b{display:block;font-family:var(--serif);font-weight:400;font-size:clamp(46px,5vw,72px);color:var(--gold2);line-height:1}
+.stat span{display:block;margin-top:14px;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+
+/* formats */
+.formats{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.fmt{padding:48px 40px;border:1px solid var(--line);transition:.4s}
+.fmt:hover{border-color:rgba(201,169,106,.5);transform:translateY(-6px)}
+.fmt h3{font-size:34px;margin-bottom:18px}
+.fmt p{color:var(--muted);font-size:14.5px;margin-bottom:26px}
+.fmt ul{list-style:none;font-size:13.5px;color:var(--text)}
+.fmt li{padding:11px 0;border-top:1px solid var(--line)}
+.fmt li::before{content:"—";color:var(--gold);margin-right:12px}
+
+/* approach */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
+.step{padding:0 34px 0 0;border-top:1px solid var(--gold);padding-top:30px}
+.step .n{font-family:var(--serif);font-size:54px;color:var(--gold);opacity:.55;line-height:1}
+.step h3{font-size:26px;margin:22px 0 12px}
+.step p{color:var(--muted);font-size:14.5px}
+
+/* quote */
+.quote{text-align:center;padding:150px 0}
+.quote blockquote{font-family:var(--serif);font-size:clamp(30px,4vw,54px);font-style:italic;font-weight:400;max-width:20ch;margin:0 auto;line-height:1.25}
+.quote blockquote span{color:var(--gold2)}
+
+/* contact */
+.contact{background:var(--bg2);border-top:1px solid var(--line)}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:90px}
+.contact h2{font-size:clamp(38px,5vw,70px);margin:18px 0 30px}
+.contact .info{color:var(--muted);margin-bottom:44px;max-width:420px}
+.contact dl div{padding:18px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:20px;font-size:14.5px}
+.contact dt{color:var(--muted);letter-spacing:.14em;text-transform:uppercase;font-size:11px;padding-top:3px}
+form{display:grid;gap:26px}
+.f label{display:block;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.f input,.f select,.f textarea{width:100%;background:transparent;border:0;border-bottom:1px solid rgba(255,255,255,.2);color:var(--text);padding:10px 0;font:inherit;font-size:16px;outline:none;transition:.3s;border-radius:0}
+.f select option{background:#111317}
+.f input:focus,.f select:focus,.f textarea:focus{border-color:var(--gold)}
+.f textarea{resize:vertical;min-height:90px}
+footer{padding:38px 0;border-top:1px solid var(--line);font-size:12px;color:var(--muted);letter-spacing:.06em}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(26px);transition:opacity 1s cubic-bezier(.2,.7,.2,1),transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media(max-width:960px){
+  .menu{display:none}
+  .head,.cgrid{grid-template-columns:1fr;gap:30px}.head p{justify-self:start}
+  .grid,.formats{grid-template-columns:1fr}
+  .stats .row,.steps{grid-template-columns:1fr 1fr;gap:44px 24px}
+  .hero .meta{display:none}
+  section{padding:90px 0}.cgrid{gap:60px}
+}
+@media(max-width:520px){.wrap{padding:0 20px}.logo{font-size:21px}.nav .btn{display:none}.stats .row,.steps{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<header id="top">
+  <div class="wrap nav">
+    <a href="#" class="logo">NOM<span>O</span>S</a>
+    <nav class="menu">
+      <a href="#directions">Направления</a>
+      <a href="#formats">Форматы</a>
+      <a href="#approach">Подход</a>
+      <a href="#contact">Контакты</a>
+    </nav>
+    <a href="#contact" class="btn">Консультация</a>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Тренинги · Консультации · Экспертиза</div>
+    <h1>Точность в&nbsp;налогах. <em>Уверенность</em> в&nbsp;решениях.</h1>
+    <p class="lead">Практические тренинги и экспертные консультации по налогообложению, трудовым отношениям и расчёту заработной платы — для бухгалтеров, HR-специалистов и руководителей.</p>
+    <div class="cta">
+      <a href="#contact" class="btn solid">Получить консультацию</a>
+      <a href="#directions" class="btn">Направления</a>
+    </div>
+  </div>
+  <div class="meta">Ашхабад · Туркменистан</div>
+</section>
+
+<section id="directions">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow">Направления</div><h2>Знания, которые работают в&nbsp;практике</h2></div>
+      <p>Каждое направление — это не лекция по нормам, а разбор реальных ситуаций, документов и расчётов, с которыми вы сталкиваетесь ежедневно.</p>
+    </div>
+    <div class="grid">
+      <article class="card rv"><div class="n">01</div><h3>Налогообложение</h3><p>Налоги предприятий и физических лиц, отчётность, сроки, оптимизация нагрузки в рамках закона и подготовка к проверкам.</p></article>
+      <article class="card rv"><div class="n">02</div><h3>Трудовые отношения</h3><p>Трудовые договоры, приказы, увольнения, отпуска, дисциплинарные меры и защита интересов работодателя.</p></article>
+      <article class="card rv"><div class="n">03</div><h3>Заработная плата</h3><p>Исчисление оплаты труда, надбавок, удержаний, отпускных и компенсаций. Расчёты без ошибок и&nbsp;спорных вопросов.</p></article>
+      <article class="card rv"><div class="n">04</div><h3>Бухгалтерский учёт</h3><p>Первичная документация, учёт материалов и товаров, закрытие периода, подготовка финансовой отчётности.</p></article>
+      <article class="card rv"><div class="n">05</div><h3>Кадровое делопроизводство</h3><p>Организация кадрового документооборота, личные дела, штатное расписание, внутренние регламенты.</p></article>
+      <article class="card rv"><div class="n">06</div><h3>Социальные отчисления</h3><p>Взносы и обязательные платежи, взаимодействие с контролирующими органами, внутренний контроль и аудит.</p></article>
+    </div>
+  </div>
+</section>
+
+<section class="stats">
+  <div class="wrap row">
+    <div class="stat rv"><b data-n="15">0</b><span>Программ обучения</span></div>
+    <div class="stat rv"><b data-n="500" data-plus="1">0</b><span>Обученных специалистов</span></div>
+    <div class="stat rv"><b data-n="100" data-suffix="%">0</b><span>Практический формат</span></div>
+    <div class="stat rv"><b data-n="24" data-suffix="ч">0</b><span>Ответ на запрос</span></div>
+  </div>
+</section>
+
+<section id="formats">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow">Форматы работы</div><h2>Выберите удобный формат</h2></div>
+      <p>Программа подстраивается под задачу, уровень команды и график работы — а не наоборот.</p>
+    </div>
+    <div class="formats">
+      <div class="fmt rv"><h3>Тренинги</h3><p>Групповое обучение с разбором кейсов и практическими заданиями.</p><ul><li>Очно и онлайн</li><li>Раздаточные материалы и шаблоны</li><li>Сертификат об участии</li></ul></div>
+      <div class="fmt rv"><h3>Корпоративные программы</h3><p>Обучение сотрудников вашей компании под внутренние процессы.</p><ul><li>Индивидуальная программа</li><li>Выезд к вам в офис</li><li>Оценка знаний до и после</li></ul></div>
+      <div class="fmt rv"><h3>Консультации</h3><p>Точечные ответы на вопросы и сопровождение сложных ситуаций.</p><ul><li>Разовые и регулярные</li><li>Проверка документов и расчётов</li><li>Письменное заключение</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="approach" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div class="head rv">
+      <div><div class="eyebrow">Подход</div><h2>Просто, прозрачно, по&nbsp;делу</h2></div>
+      <p>Чёткий процесс без лишних слов — от первого обращения до результата, который можно измерить.</p>
+    </div>
+    <div class="steps">
+      <div class="step rv"><div class="n">I</div><h3>Запрос</h3><p>Выясняем задачу, уровень специалистов и ожидаемый результат.</p></div>
+      <div class="step rv"><div class="n">II</div><h3>Программа</h3><p>Формируем план обучения или консультации под вашу ситуацию.</p></div>
+      <div class="step rv"><div class="n">III</div><h3>Практика</h3><p>Проводим занятия на реальных примерах и документах.</p></div>
+      <div class="step rv"><div class="n">IV</div><h3>Результат</h3><p>Закрепляем знания, отвечаем на вопросы и остаёмся на связи.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="quote">
+  <div class="wrap rv"><blockquote>Ошибка в расчёте обходится дороже, чем <span>грамотное обучение.</span></blockquote></div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap cgrid">
+    <div class="rv">
+      <div class="eyebrow">Контакты</div>
+      <h2>Обсудим вашу задачу</h2>
+      <p class="info">Оставьте заявку — мы свяжемся с вами в течение рабочего дня и предложим подходящий формат.</p>
+      <dl>
+        <div><dt>Телефон</dt><dd>+993 __ ______</dd></div>
+        <div><dt>Email</dt><dd>info@example.com</dd></div>
+        <div><dt>Адрес</dt><dd>Ашхабад, Туркменистан</dd></div>
+        <div><dt>Часы работы</dt><dd>Пн–Пт, 09:00–18:00</dd></div>
+      </dl>
+    </div>
+    <form class="rv" id="form">
+      <div class="f"><label for="nm">Имя</label><input id="nm" required></div>
+      <div class="f"><label for="ph">Телефон или email</label><input id="ph" required></div>
+      <div class="f"><label for="tp">Направление</label>
+        <select id="tp"><option>Налогообложение</option><option>Трудовые отношения</option><option>Заработная плата</option><option>Бухгалтерский учёт</option><option>Другое</option></select></div>
+      <div class="f"><label for="ms">Сообщение</label><textarea id="ms"></textarea></div>
+      <div><button class="btn solid" type="submit">Отправить заявку</button></div>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© <span id="y"></span> NOMOS. Все права защищены.</span><span>Тренинги и консультации</span></div></footer>
+
+<script>
+const h=document.querySelector('header');
+const onS=()=>h.classList.toggle('scrolled',scrollY>30);onS();addEventListener('scroll',onS,{passive:true});
+document.getElementById('y').textContent=new Date().getFullYear();
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach((el,i)=>{el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+
+const co=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;co.unobserve(e.target);
+  const el=e.target,n=+el.dataset.n,s=(el.dataset.suffix||'')+(el.dataset.plus?'+':'');let t0;
+  const f=t=>{t0=t0||t;const p=Math.min((t-t0)/1400,1);el.textContent=Math.round(n*(1-Math.pow(1-p,3)))+(p<1?'':s);if(p<1)requestAnimationFrame(f)};
+  requestAnimationFrame(f);
+}),{threshold:.6});
+document.querySelectorAll('[data-n]').forEach(el=>co.observe(el));
+
+/* Отправка: замените email ниже на реальный, либо подключите Formspree/Getform */
+document.getElementById('form').addEventListener('submit',e=>{
+  e.preventDefault();
+  const b=`Имя: ${nm.value}%0AКонтакт: ${ph.value}%0AНаправление: ${tp.value}%0A%0A${encodeURIComponent(ms.value)}`;
+  location.href=`mailto:info@example.com?subject=${encodeURIComponent('Заявка с сайта')}&body=${b}`;
+});
+</script>
+</body>
+</html>
